@@ -1,3 +1,9 @@
+// Tumbleworks: a physics sandbox where the player stacks, drops and topples
+// shapes in a 2D world. This entrypoint stages the submission: it copies this
+// directory's game/ and screenshots/ into the output directory (the path in
+// MAKEFUN_OUTPUT_DIR, falling back to /output) and writes dossier.json there
+// with buildDossier, the summary the judge reads.
+//
 // A working best-game-01 entry (Node 22, standard library only): the game is this directory's
 // game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
 // modules, no library and no network request), and the program hands it in. It copies game/ and
@@ -21,6 +27,8 @@ import { DOSSIER_MAX_BYTES, DOSSIER_MAX_IMAGES, DossierError, GAME_PATH_MAX_BYTE
 
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
+
+console.log(`Tumbleworks physics sandbox: staging game/ and screenshots/ into ${out}, then writing dossier.json.`);
 
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
